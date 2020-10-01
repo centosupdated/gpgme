@@ -17,7 +17,7 @@
 Name:           gpgme
 Summary:        GnuPG Made Easy - high level crypto API
 Version:        1.13.1
-Release:        3%{?dist}
+Release:        4%{?dist}
 
 License:        LGPLv2+
 URL:            https://gnupg.org/related_software/gpgme/
@@ -250,6 +250,10 @@ fi
 %{python3_sitearch}/gpg/
 
 %changelog
+* Tue Sep 29 2020 Jiri Kucera <jkucera@redhat.com> - 1.13.1-4
+- Rebuild
+  Resolves: #1726861
+
 * Tue Jun 02 2020 Jiri Kucera <jkucera@redhat.com> - 1.13.1-3
 - Fix resource leaks found by static code analysis
   Related: #1829822
