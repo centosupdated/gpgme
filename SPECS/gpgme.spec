@@ -17,9 +17,9 @@
 Name:           gpgme
 Summary:        GnuPG Made Easy - high level crypto API
 Version:        1.13.1
-Release:        6%{?dist}
+Release:        7%{?dist}
 
-License:        LGPLv2+
+License:        LGPLv2+ and MIT
 URL:            https://gnupg.org/related_software/gpgme/
 Source0:        https://gnupg.org/ftp/gcrypt/gpgme/gpgme-%{version}.tar.bz2
 Source2:        gpgme-multilib.h
@@ -35,6 +35,8 @@ Patch1003:      0001-fix-stupid-ax_python_devel.patch
 Patch1004:      gpgme-1.13.1-fix-resource-leaks.patch
 # Make the make check work with gnupg-2.2.19 and above
 Patch1005:      gpgme-build-with-gnupg-2.2.19.patch
+# Fix NULL dereference
+Patch1006:      gpgme-1.13.1-fix-null-deref.patch
 
 #BuildRequires:  autoconf
 #BuildRequires:  automake
@@ -252,6 +254,11 @@ fi
 %{python3_sitearch}/gpg/
 
 %changelog
+* Wed Nov 18 2020 Jiri Kucera <jkucera@redhat.com> - 1.13.1-7
+- Fix null dereference
+  Fix licence tag
+  Related: #1726861
+
 * Fri Nov 06 2020 Jiri Kucera <jkucera@redhat.com> - 1.13.1-6
 - Try to fix RPMDIFF issues
   Related: #1726861
