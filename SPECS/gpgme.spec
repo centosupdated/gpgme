@@ -17,11 +17,17 @@
 Name:           gpgme
 Summary:        GnuPG Made Easy - high level crypto API
 Version:        1.13.1
-Release:        7%{?dist}
+Release:        9%{?dist}
 
-License:        LGPLv2+ and MIT
+# /usr/bin/gpgme-tool is licensed under GPLv3+
+# the rest is licensed under LGPLv2+
+# Note: /usr/bin/gpgme-json contains bits of MIT licensed code, but its
+# effective license remains LGPLv2+
+# (see https://fedoraproject.org/wiki/Licensing:FAQ)
+License:        LGPLv2+ and GPLv3+
 URL:            https://gnupg.org/related_software/gpgme/
-Source0:        https://gnupg.org/ftp/gcrypt/gpgme/gpgme-%{version}.tar.bz2
+#Source0:        https://gnupg.org/ftp/gcrypt/gpgme/gpgme-%%{version}.tar.bz2
+Source0:        gpgme-%{version}.licenses.tar.bz2
 Source2:        gpgme-multilib.h
 
 ## downstream patches
@@ -197,7 +203,7 @@ make check
 %ldconfig_scriptlets
 
 %files
-%license COPYING*
+%license COPYING* LICENSES
 %doc AUTHORS ChangeLog NEWS README* THANKS TODO VERSION
 %{_libdir}/lib%{name}.so.11*
 %{_bindir}/%{name}-json
@@ -254,6 +260,16 @@ fi
 %{python3_sitearch}/gpg/
 
 %changelog
+* Fri Jun 11 2021 Jiri Kucera <jkucera@redhat.com> - 1.13.1-9
+- Remove pkgconfig files
+  Needs libgpg-error and libassuan rebase
+  Related: #1882423
+
+* Tue Jun 08 2021 Jiri Kucera <jkucera@redhat.com> - 1.13.1-8
+- Add LICENSES file into the tarball, update License field
+  Add pkgconfig files to gpgme-devel
+  Resolves: #1882423, #1953905
+
 * Wed Nov 18 2020 Jiri Kucera <jkucera@redhat.com> - 1.13.1-7
 - Fix null dereference
   Fix licence tag
