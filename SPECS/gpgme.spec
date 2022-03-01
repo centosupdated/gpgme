@@ -9,7 +9,7 @@
 Name:           gpgme
 Summary:        GnuPG Made Easy - high level crypto API
 Version:        1.15.1
-Release:        5%{?dist}
+Release:        6%{?dist}
 
 # /usr/bin/gpgme-tool is licensed under GPLv3+
 # the rest is licensed under LGPLv2+
@@ -99,6 +99,7 @@ BuildRequires:  cmake
 %package -n q%{name}
 Summary:        Qt API bindings/wrapper for GPGME
 Requires:       %{name}pp%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 BuildRequires:  pkgconfig(Qt5Core)
 BuildRequires:  pkgconfig(Qt5Test)
 
@@ -222,6 +223,10 @@ make check
 %{python3_sitearch}/gpg/
 
 %changelog
+* Thu Feb 17 2022 Jiri Kucera <jkucera@redhat.com> - 1.15.1-6
+- Rebuild
+  Resolves: #2035319
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.15.1-5
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
